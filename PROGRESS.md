@@ -1,0 +1,49 @@
+# Progress
+- Milestone 1: Standard-library extraction, translation, review, SQLite memory, hash-verified export/install/restore, and project persistence implemented. Supported adapters: RPG Maker MV/MZ JSON, conservative generic JSON, localization CSV/TSV, singular PO, existing Ren'Py translation scripts. Packed engines are detection-only.
+- Milestone 2: Native desktop UI with four workspace pages, background jobs, model settings, glossary, editor, approval, project persistence, and patch/backup controls implemented.
+- Milestone 3: Added pre-translation menu/interface checkbox (dialogue-only by default), deterministic category labels, conservative exclusion of unclassified strings, scope enforcement in translation/context/export, and project persistence. Added six regression tests; all 30 passed.
+- Milestone 4: Windows launch/build scripts, Arabic quick-start README, and portable ZIP packaging. Native Windows executable build and commercial game/real-model validation remain unverified.
+
+- Milestone 5 (v1.2): Live AR/EN UI localization, persistent preference, localized navigation, controls, dropdowns, table headers/statuses, application messages; preserved canonical model/filter IDs, edits and scope. Six UI regression tests added; 36 total passed under Linux/Xvfb. X11 read-only Arabic shaping uses system FriBidi when available; Windows native rendering/build remains unverified. External diagnostics and native OS dialogs may retain original language.
+
+- Milestone 6 (v1.3): Identified AOT3 as Katana Engine and ARC/RDB/FDATA as packed formats. Zero-candidate scan now explains unsupported extraction instead of asking for a nonexistent file. Added four diagnostics regression tests; 40/40 passed under Linux/Xvfb. Improved Windows one-click PyInstaller build to place EXE beside sources and launch it. Windows build not run here (Linux, no Windows runtime or package download access). AOT3 extraction/repacking and Arabic font rendering remain unimplemented and require real game data and adapter validation.
+
+- Milestone 7 (v1.4): Implemented experimental Katana ARC/TextBin English-slot extraction/repacking for AOT3 data1/data4, based on MIT-licensed format reference; ZIP/PK3/JAR adapter; one-click candidate extraction; automatic OpenAI model preset and local /models discovery; session-key reset on provider switch; dependency installation in launch/build scripts. All 51 tests passed in Linux/Xvfb, including 11 added tests for synthetic encrypted archives, round-trip export/install/restore, invalid archive handling, ZIP scope, local mock API and provider UI. Actual AOT3 data, Arabic rendering, commercial game launch, live cloud API and native Windows EXE are not verified. No claim of universal support. 
+
+- Milestone 8 (v1.5): Groq preset, bounded completion budget, low reasoning effort for GPT-OSS, adaptive splitting, temporary rate-limit retries, sanitized API errors. Automatic mandatory per-game backups outside game directory, unique backup paths, hash verification before patch installation, latest-backup restore and manual selection, partial-install recovery, no overwrites of prior backups or externally changed game files. All 62 tests passed under Linux/Xvfb (including five Groq mock tests and six backup tests). Windows executable and real game rendering remain unverified; actual Groq requests from this app were not tested with live credentials.
+
+- Milestone 9 (v1.6): Added integrated local MADLAD-400 3B INT8 backend, checksum-verified resumable download, CUDA preference with CPU fallback, automatic provider preset, exact glossary and UI phrase overrides, cross-document deduplication, cached translations, placeholder preservation, bounded inference with output limit checks. 75/75 tests passed under Linux/Xvfb including 13 new tests using simulated inference and download responses. Container lacks CTranslate2, network DNS and NVIDIA GPU; actual model download, inference accuracy, throughput, CUDA and native Windows build are not verified. No universal extraction or five-minute promise.
+
+- Milestone 10 (v1.7): Fixed unhandled idle-read timeout in model downloader. Increased idle timeout to 120 seconds, added bounded transient-error retries, byte-range validation, partial-file preservation, cancellation-aware backoff, smaller read buffers, initial/retry progress status, Arabic recovery messages. Seven regression tests added; all 82 passed under Linux/Xvfb. Real Hugging Face transfer, actual Windows inference and GPU performance remain unverified. Existing model directory unchanged.
+
+- Milestone 11 (v1.8): Per-input inference errors and targeted retry of incomplete outputs, adaptive output limits with full-limit retry, length grouping, smaller inference blocks, retention of completed sub-batches upon cancellation, stop-request indication, live progress/rate/ETA and periodic atomic checkpoints for previously saved projects. Model assets and project schema unchanged. Four new regression tests, including project reopening after automatic save: 86/86 passed under Linux/Xvfb. No actual GPU speed or translation accuracy measurement; Windows EXE and AOT3 in-game Arabic remain unverified.
+
+- Milestone 12 (v1.9): Bounded short-source retries (up to 192 instead of 640) with greedy recovery and repetition control, length buckets, larger CUDA token budget with OOM split, whole short dialogue lines retained, scoped local diagnostic JSON containing counts, error samples, elapsed time and device. 89/89 tests pass under Linux/Xvfb including new GPU batching, OOM and report tests. Real source of user's errors not established without their report; no live model inference, Windows build, or actual throughput or linguistic accuracy verification. Same model files and saved projects; no new dependencies.
+
+- Milestone 13 (v1.9.1): Reproduced reported AttributeError after translation in both save-dialog and open-dialog string-path regressions (2 errors on v1.9). Normalize project paths to Path at save/open and worker snapshot. All 90 tests pass under Linux/Xvfb, including report creation and saved draft reload. No change to translation engine, model files, or schema. Actual Windows EXE and live inference not tested.
+
+- Milestone 14 (v1.10): Added conservative Unity/Addressables scanning and experimental UnityPy 1.23.0 adapter for structured TextAsset JSON/CSV, English StringTables and explicit MonoBehaviour dialogue/UI fields with embedded type trees. Excludes known Unity/EOS configuration files; verifies source text, edited objects and object inventory on repack. Preserved scope, project schema, prior translation cache version, backup/restore and local model. Added bilingual compatibility messages and an explicit Unity export warning. All 100 tests passed under Linux/Xvfb (10 new integration tests with a simulated UnityPy API). UnityPy installation was unavailable in this environment; actual binary repacking, Viewfinder, stripped/custom type trees, Addressables CRC/catalog compatibility, Arabic rendering and Windows EXE remain unverified or unsupported. No universal game compatibility claim.
+
+## V1.11 — AOT3 dialogue scope correction
+- Audited user-provided 44,185-entry JSON; confirmed three screenshot strings pending and previously excluded.
+- Explicit catalog/table mapping; 32,620 included, 1,920 approvals retained.
+- 105/105 automated tests pass under Xvfb/Linux. Real project scope and test-project preservation assertions pass.
+- No live game or Windows test. Original ARC and Arabic font behavior still unverified.
+
+## V1.12 — local batching and subtitle files
+- CUDA local requests now use up to 128 fragments per outer block, 96 per length bucket and 2048 input tokens per CTranslate2 batch; CPU retains small blocks. Cancellation checked between groups. Existing model, cache keys, beam settings and project schema retained.
+- SQLite cache commits grouped per request; measured 2000 rows in 3.289 s (individual commits) vs 0.031 s (96-row transactions) in this container; not inference throughput.
+- SRT/WebVTT cue extraction and export with timing preservation; ignore modinfo and GTS metadata during scans.
+- 111/111 tests pass under Linux/Xvfb. GPU calls are mocked, actual MADLAD inference, native EXE and in-game rendering not verified. Telltale, Unreal and Roblox remain unsupported for file extraction.
+
+## V1.13 — OPUS and thermal protection
+- Added specialist OPUS EN→AR FP16 with distinct source/target SentencePiece, manual asset validation, model-specific cache, up to 128 texts per GPU group, bounded generation, one resident engine. No new model download required.
+- Added read-only NVIDIA temperature/free-memory polling, 80/74°C hysteresis between batches, startup CPU fallback and fail-closed mid-job on unavailable telemetry. No power/clock changes. Actual Windows/NVIDIA behavior remains untested.
+- Local speed test measures successful structural outputs from up to 64 real project strings without mutating the project. Added experimental loose English LOCRES v1–3 and ZIP subtitle members, remembered export location and single-child patch selection.
+- 123/123 tests passed in Linux/Xvfb. OPUS inference/thermal tests use mocks, LOCRES synthetic fixtures. No verified real GPU performance, linguistic accuracy, Windows build or AOT3 Arabic rendering. Universal game extraction/overlay, packed Unreal, Telltale, Godot, Roblox remain incomplete.
+
+
+## Publication preparation — 1.32
+- Preserved application source and existing third-party notices; added English README and .gitignore. Excluded bundled third-party EXE/DLL/hash-list assets from the publication candidate. No application code changes.
+- Linux Python 3.13.5/Xvfb: 160 discovered, 153 passed, 7 skipped (Windows ICU/system fonts or repak), no failures. Native Windows, real games and live model inference not verified.
+- Project-wide license and ownership confirmation remain pending. Dependency pins differ between launch/build scripts.
